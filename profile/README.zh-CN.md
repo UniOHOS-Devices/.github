@@ -26,7 +26,7 @@
 
 ## 1. `UniOHOS-Devices` 介绍
 
-- **核心平台与设备适配分离**：跨芯片核心仓（[`UniOHOS/core`](https://github.com/UniOHOS/core)、[`UniOHOS/builder`](https://github.com/UniOHOS/builder)、[`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk)、[`UniOHOS/devices`](https://github.com/UniOHOS/devices)、[`UniOHOS/docs`](https://github.com/UniOHOS/docs)）归口在主组织 [`UniOHOS`](https://github.com/UniOHOS)；具体芯片平台与机型的硬件适配和内核移植仓库集中托管在本组织。
+- **核心平台与设备适配分离**：跨芯片核心与插件仓（[`UniOHOS/core`](https://github.com/UniOHOS/core)、[`UniOHOS/builder`](https://github.com/UniOHOS/builder)、[`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk)、[`UniOHOS/devices`](https://github.com/UniOHOS/devices)、[`UniOHOS/plugin`](https://github.com/UniOHOS/plugin)、[`UniOHOS/docs`](https://github.com/UniOHOS/docs)）归口在主组织 [`UniOHOS`](https://github.com/UniOHOS)；具体芯片平台与机型的硬件适配和内核移植仓库集中托管在本组织。
 - **芯片团队独立授权与许可证隔离**：每个芯片族在 `UniOHOS-Devices` 下拥有成对命名的仓库（`<厂商>-<芯片>-bsp` 与 `<厂商>-<芯片>-kernel`），按芯片族独立分配团队权限，并将用户态与内核源码分仓隔离。
 - **同芯片多机型组织方式**：
   - 不建议为同芯片的不同机型切分互相分叉的 Git 分支。

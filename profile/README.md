@@ -26,7 +26,7 @@
 
 ## 1. About `UniOHOS-Devices`
 
-- **Clear Separation from Core Platform**: Core cross-silicon repositories ([`UniOHOS/core`](https://github.com/UniOHOS/core), [`UniOHOS/builder`](https://github.com/UniOHOS/builder), [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk), [`UniOHOS/devices`](https://github.com/UniOHOS/devices), [`UniOHOS/docs`](https://github.com/UniOHOS/docs)) are maintained in the main [`UniOHOS`](https://github.com/UniOHOS) organization, while silicon- and device-specific adaptation repositories live here.
+- **Clear Separation from Core Platform**: Core cross-silicon repositories ([`UniOHOS/core`](https://github.com/UniOHOS/core), [`UniOHOS/builder`](https://github.com/UniOHOS/builder), [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk), [`UniOHOS/devices`](https://github.com/UniOHOS/devices), [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin), [`UniOHOS/docs`](https://github.com/UniOHOS/docs)) are maintained in the main [`UniOHOS`](https://github.com/UniOHOS) organization, while silicon- and device-specific adaptation repositories live here.
 - **Independent Silicon Maintainer Teams**: Each silicon family receives its own dedicated team permissions inside `UniOHOS-Devices` (`<vendor>-<soc>-bsp` under `Apache-2.0` + `<vendor>-<soc>-kernel` under `GPL-2.0-only`), physically separating permissions and license domains.
 - **Multi-Device Organization per SoC**:
   - Avoid creating divergent Git branches per sibling device sharing the same SoC.
