@@ -1,0 +1,13 @@
+name: UniOHOS-Devices Organization Hygiene Gate
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  hygiene:
+    uses: UniOHOS/.github/.github/workflows/reusable-hygiene-gate.yml@main
