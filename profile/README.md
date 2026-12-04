@@ -10,45 +10,29 @@
   <strong>Dedicated Silicon & Device Porting Organization for <a href="https://github.com/UniOHOS">UniOHOS</a></strong>
 </p>
 
-> **Early Development & Compliance Sanitization Notice**
->
-> UniOHOS is currently under **active early development**. Documentation, interfaces, and repository layouts may undergo major breaking changes and are **not yet considered stable**; please understand the risks before testing or relying on any component.
->
-> For open-source license, trademark, and compliance reasons, parts of the code, configurations, and paths in these public repositories have been **sanitized, parameterized, or omitted**, and no proprietary firmware or non-public workarounds are included. Developers building on their own hardware will need to review the source and locally configure, revise, or supplement relevant sections to use them properly. Developers and device porters are warmly welcome to join via Issues, Discussions, and Pull Requests to improve the ecosystem together.
-
-> **Legal & Trademark Notice**
->
-> **UniOHOS** is an independent, non-profit open-source community dedicated to OpenHarmony ecosystem porting and multi-platform hardware adaptation.
-> 1. **Non-Affiliation**: UniOHOS is **NOT** affiliated with, endorsed by, sponsored by, or authorized by Huawei Technologies Co., Ltd., the OpenAtom Foundation, Xiaomi Corporation, Qualcomm Incorporated, MediaTek Inc., Arm Limited, or any device manufacturer. Product and technology names such as `OpenHarmony`, `HarmonyOS`, `Xiaomi`, `HyperOS`, `XRING`, `Snapdragon`, `Dimensity`, and `Arm` are trademarks of their respective owners and are referenced strictly under **Nominative Fair Use** to describe hardware compatibility and interface specifications.
-> 2. **Zero Proprietary Binary Hosting**: UniOHOS and UniOHOS-Devices Git repositories host **ONLY** original open-source source code, build recipes, and documentation. **Zero bytes** of proprietary system images, closed-source shared libraries, closed-source kernel modules, trusted applications, proprietary firmware, or commercial packages are stored, hosted, or redistributed.
+> **Early Development & Compliance**: UniOHOS is under active development and interfaces may change. Public repositories contain source code, recipes, and documentation only (no proprietary firmware or prebuilt commercial images); see [`LEGAL.md`](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) for full compliance and non-affiliation terms.
 
 ---
 
 ## 1. About `UniOHOS-Devices`
 
-- **Clear Separation from Core Platform**: Core cross-silicon repositories ([`UniOHOS/core`](https://github.com/UniOHOS/core), [`UniOHOS/builder`](https://github.com/UniOHOS/builder), [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk), [`UniOHOS/devices`](https://github.com/UniOHOS/devices), [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin), [`UniOHOS/docs`](https://github.com/UniOHOS/docs)) are maintained in the main [`UniOHOS`](https://github.com/UniOHOS) organization, while silicon- and device-specific adaptation repositories live here.
-- **Independent Silicon Maintainer Teams**: Each silicon family receives its own dedicated team permissions inside `UniOHOS-Devices` (`<vendor>-<soc>-bsp` under `Apache-2.0` + `<vendor>-<soc>-kernel` under `GPL-2.0-only`), physically separating permissions and license domains.
-- **Multi-Device Organization per SoC**:
-  - Avoid creating divergent Git branches per sibling device sharing the same SoC.
-  - All devices sharing one SoC (for example, phones and tablets on the same platform) share **one `<vendor>-<soc>-kernel`** (with per-device DeviceTree targets on `main`) and **one `<vendor>-<soc>-bsp`** (putting board differences and hardware matrices inside two-level `profiles/<vendor>/<codename>/`).
-  - Each device registers its own manifest under [`UniOHOS/devices/devices/<vendor>/<codename>/`](https://github.com/UniOHOS/devices).
-  - If an independent external maintainer adopts a sibling device later without write access to the main SoC BSP, they can create an optional **`UniOHOS-Devices/<vendor>-<codename>-overlay`** repo and reference it via `soc.device_overlay_repo` in `device.yaml`.
+- **Separation from Core Platform**: Cross-silicon repositories ([`UniOHOS/core`](https://github.com/UniOHOS/core), [`UniOHOS/recovery`](https://github.com/UniOHOS/recovery), [`UniOHOS/builder`](https://github.com/UniOHOS/builder), [`UniOHOS/gki-sdk`](https://github.com/UniOHOS/gki-sdk), [`UniOHOS/devices`](https://github.com/UniOHOS/devices), [`UniOHOS/plugin`](https://github.com/UniOHOS/plugin), [`UniOHOS/docs`](https://github.com/UniOHOS/docs)) live in [`UniOHOS`](https://github.com/UniOHOS); silicon- and device-specific adaptation repositories live here.
+- **Per-Silicon Teams & License Domains**: Each silicon family receives paired repositories (`<vendor>-<soc>-bsp` under `Apache-2.0` and `<vendor>-<soc>-kernel` under `GPL-2.0-only`) with dedicated team permissions.
+- **Multi-Device Layout per SoC**: Sibling devices sharing one SoC share one `bsp` (isolating board deltas under `profiles/<vendor>/<codename>/`) and one `kernel` repository on `main`, without divergent per-device Git branches. Each device registers its manifest in [`UniOHOS/devices`](https://github.com/UniOHOS/devices); optional external maintainers may also use `<vendor>-<codename>-overlay` via `soc.device_overlay_repo`.
 
 ---
 
 ## 2. Active Silicon Families
 
-| Silicon Family | Userland Hardware Adaptation | Kernel & DeviceTree | Supported Devices |
+| Silicon Family | Userspace BSP (`Apache-2.0`) | Kernel & DeviceTree (`GPL-2.0-only`) | Active Devices |
 | :--- | :--- | :--- | :--- |
-| **Xiaomi `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro (`dijun`, Stage 4, [Hardware Matrix](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md)) |
+| **Xiaomi `XRING O1`** | [`xiaomi-xring-o1-bsp`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp) | [`xiaomi-xring-o1-kernel`](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-kernel) | Xiaomi 15S Pro (`dijun`, Stage 3, [Hardware Matrix](https://github.com/UniOHOS-Devices/xiaomi-xring-o1-bsp/blob/main/profiles/xiaomi/dijun/HARDWARE.md)) |
+| **HiSilicon `Kirin 9000C`** | [`hisilicon-kirin9000c-bsp`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp) | [`hisilicon-kirin9000c-kernel`](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-kernel) | Huawei Qingyun L420x (`qingyun-l420x`, Stage 1 bootstrap, [Hardware Matrix](https://github.com/UniOHOS-Devices/hisilicon-kirin9000c-bsp/blob/main/profiles/huawei/qingyun-l420x/HARDWARE.md)) |
 
 ---
 
-## 3. Policies & Onboarding
+## 3. Policies & Community
 
-All repositories under `UniOHOS-Devices` follow the open-source compliance policy, porting guidelines, and DCO 1.1 rules defined in [`UniOHOS/.github`](https://github.com/UniOHOS/.github):
-
-- [Open-Source Compliance Policy](https://github.com/UniOHOS/.github/blob/main/LEGAL.md)
-- [Device Porting Guidelines](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md)
-- [Team Onboarding & Maintainer Governance](https://github.com/UniOHOS-Devices/.github/blob/main/TEAM-GOVERNANCE.md)
-- [Device Registry (`UniOHOS/devices`)](https://github.com/UniOHOS/devices)
+- [Open-Source Compliance Policy](https://github.com/UniOHOS/.github/blob/main/LEGAL.md) | [Device Porting Guidelines](https://github.com/UniOHOS/.github/blob/main/DEVICE-GUIDELINES.md)
+- [Team Onboarding & Governance](https://github.com/UniOHOS-Devices/.github/blob/main/TEAM-GOVERNANCE.md) | [Device Registry (`UniOHOS/devices`)](https://github.com/UniOHOS/devices)
+- **Community**: [GitHub Discussions](https://github.com/UniOHOS/.github/discussions) | QQ Group `913205784` | [Telegram](https://t.me/UniOHOS)

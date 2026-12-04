@@ -1,0 +1,24 @@
+name: "Device / Silicon Bug Report (设备与芯片适配缺陷报告)"
+description: "Report a reproducible hardware or kernel adaptation bug in a UniOHOS-Devices repository"
+title: "[Bug] <device/soc>: <concise summary>"
+labels: ["bug"]
+body:
+  - type: input
+    id: env_info
+    attributes:
+      label: "Device, Commit & Kernel Version / 测试机型、仓库提交与内核版本"
+      placeholder: "e.g., Xiaomi 15S Pro (dijun) / Linux 6.18.32"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "Reproduction Steps & Expected Behavior / 复现步骤与预期表现"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Sanitized Logs (No SN/IMEI/MAC/Host Paths) / 脱敏日志片段"
+    validations:
+      required: true
